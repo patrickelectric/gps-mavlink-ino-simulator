@@ -82,7 +82,13 @@ void StatusScreen::showOtaStarted() {
 }
 
 void StatusScreen::showOtaProgress(unsigned int percent) {
-    // Only redraw the progress area, not the full screen
+    static unsigned int last_drawn = 0;
+    if (percent == 0) {
+        last_drawn = 0;
+    }
+    if (percent == last_drawn && percent != 0) return;
+    last_drawn = percent;
+
     auto* gfx = _display.gfx();
     gfx->fillRect(0, 85, SCREEN_WIDTH, 30, RGB565_BLACK);
     drawCentered("Flashing...", 90, 2, RGB565_WHITE);
